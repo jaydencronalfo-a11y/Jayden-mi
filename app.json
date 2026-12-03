@@ -6,8 +6,8 @@
   "repository": "https://github.com/majidishaweji1-cmyk/NIGHT-X-BOT",
   "env": {
     "BOT_NAME":       { "description": "Bot display name",                           "value": "🔥 JAYDEN XMD 🔥",       "required": false },
-    "OWNER_NUMBER":   { "description": "Owner WhatsApp number (no + or spaces)",      "value": "255614545735",           "required": true  },
-    "OWNER_NAME":     { "description": "Owner display name",                          "value": "Abby kiddy",   "required": false },
+    "OWNER_NUMBER":   { "description": "Owner WhatsApp number (no + or spaces)",      "value": "255696923001",           "required": true  },
+    "OWNER_NAME":     { "description": "Owner display name",                          "value": "JAYDEN XMD",   "required": false },
     "PREFIX":         { "description": "Command prefix",                              "value": ".",                      "required": false },
     "BOT_MODE":       { "description": "public or private",                           "value": "public",                 "required": false },
     "ADMIN_USERNAME": { "description": "Admin panel username — CHANGE THIS!",         "value": "JAYDEN",                   "required": false },
