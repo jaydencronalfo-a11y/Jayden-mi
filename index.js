@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 /**
  * 🔥 JAYDEN XMD — ANTI-BAN EDITION v9.0
  * ✅ Fixed: forwardingScore spam, browser fingerprint, presence abuse,
@@ -1036,6 +1036,10 @@ async function handleMessage(conn, msg, sessionId) {
     || msg.message?.buttonsResponseMessage?.selectedButtonId
     || msg.message?.listResponseMessage?.singleSelectReply?.selectedRowId
     || msg.message?.templateButtonReplyMessage?.selectedId
+    || (() => { // carousel / native-flow quick_reply taps (sliding menu)
+         try { return JSON.parse(msg.message?.interactiveResponseMessage?.nativeFlowResponseMessage?.paramsJson || '{}').id; }
+         catch { return undefined; }
+       })()
     || msg.message?.ephemeralMessage?.message?.conversation
     || msg.message?.ephemeralMessage?.message?.extendedTextMessage?.text
     || msg.message?.viewOnceMessage?.message?.imageMessage?.caption
