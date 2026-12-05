@@ -1,7 +1,7 @@
 'use strict';
 /**
  * JAYDEN XMD — Modern Sliding Menu (carousel)
- * .menu            → swipeable carousel, one card per category
+ * .menu            → list menu: Open Menu button -> categories
  * .menu <category> → full command list of that category
  * .menu <command>  → info about a single command
  *
@@ -83,34 +83,22 @@ function cardBody(g, prefix, max = 14) {
 }
 
 async function sendCarousel(sock, chatId, message, groups, prefix, total) {
+  // List-style menu: one "Open menu" button -> list of categories
   const img = await imageHeader(sock);
-  const cards = groups.slice(0, 10).map((g, i, arr) => ({
-    header: {
-      title: `${g.emoji}  ${g.name.toUpperCase()}`,
-      subtitle: `${g.cmds.length} commands`,
-      hasMediaAttachment: true,
-      imageMessage: img,
-    },
-    body: { text: cardBody(g, prefix) },
-    footer: { text: `◀  ${i + 1} / ${arr.length}  ▶` },
-    nativeFlowMessage: {
-      buttons: [
-        {
-          name: 'quick_reply',
-          buttonParamsJson: JSON.stringify({
-            display_text: `📂 Fungua ${g.name}`,
-            id: `${prefix}menu ${g.id}`,
-          }),
-        },
-      ],
-    },
+  const rows = groups.map(g => ({
+    header: g.emoji,
+    title: g.name,
+    description: `${g.cmds.length} commands`,
+    id: `${prefix}menu ${g.id}`,
   }));
+  rows.push({ header: '📜', title: 'All Commands', description: `${total} commands`, id: `${prefix}menu all` });
 
   const msg = generateWAMessageFromContent(chatId, {
     viewOnceMessage: {
       message: {
         messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
         interactiveMessage: {
+          header: { title: `🔥 ${settings.botName}`, hasMediaAttachment: true, imageMessage: img },
           body: {
             text:
               `╭━━〔 *${small(settings.botName)}* 〕━━⬣\n` +
@@ -120,10 +108,18 @@ async function sendCarousel(sock, chatId, message, groups, prefix, total) {
               `┃ ⏱️ Runtime : ${uptime()}\n` +
               `┃ 🏷️ Version : ${settings.version}\n` +
               `╰━━━━━━━━━━━━━━⬣\n` +
-              `👉 *Telezesha kushoto/kulia* kuona kategoria`,
+              `👇 Bonyeza *Open Menu* kuchagua kategoria`,
           },
-          footer: { text: `🔥 ${settings.botName} • Sliding Menu` },
-          carouselMessage: { cards },
+          footer: { text: `🔥 ${settings.botName}` },
+          nativeFlowMessage: {
+            buttons: [{
+              name: 'single_select',
+              buttonParamsJson: JSON.stringify({
+                title: '📂 Open Menu',
+                sections: [{ title: 'CATEGORIES', rows }],
+              }),
+            }],
+          },
         },
       },
     },
@@ -152,7 +148,7 @@ module.exports = {
   command: 'menu',
   aliases: ['help', 'cmd', 'commands', 'h', 'list', 'smenu', 'slidemenu'],
   category: 'general',
-  description: 'Modern sliding menu (swipe through categories)',
+  description: 'Modern list menu',
   usage: '.menu [category|command]',
 
   async handler(sock, message, args, context = {}) {
@@ -163,6 +159,11 @@ module.exports = {
     const arg = (args[0] || '').toLowerCase();
 
     // ── .menu <category> ──
+    if (arg === 'all') {
+      let t = '';
+      for (const g of groups) t += categoryText(g, prefix) + '\n\n';
+      return sock.sendMessage(chatId, { text: t.trim() }, { quoted: message });
+    }
     if (arg) {
       const g = groups.find(x => x.id === arg || x.name.toLowerCase().startsWith(arg));
       if (g) {
