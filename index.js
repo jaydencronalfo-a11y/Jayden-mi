@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 /**
  * 🔥 JAYDEN XMD — ANTI-BAN EDITION v9.0
  * ✅ Fixed: forwardingScore spam, browser fingerprint, presence abuse,
@@ -334,8 +334,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // ── CONFIG ──────────────────────────────────────────────────
 const BOT_NAME     = process.env.BOT_NAME     || '🔥 JAYDEN XMD 🔥';
-const OWNER_NAME   = process.env.OWNER_NAME   || 'Abby kiddy';
-const OWNER_NUM    = process.env.OWNER_NUMBER || '255614545735';
+const OWNER_NAME   = process.env.OWNER_NAME   || 'jayden xmd';
+const OWNER_NUM    = process.env.OWNER_NUMBER || '255619159794';
 const CO_OWNER     = process.env.CO_OWNER_NAME || '';
 const CO_OWNER_NUM = process.env.CO_OWNER_NUM  || '';
 const PREFIX       = process.env.PREFIX       || '.';
@@ -344,7 +344,7 @@ const PREFIX       = process.env.PREFIX       || '.';
 // group-events plugin, and the public web panel all read BOT_IMG, so they
 // were showing a different/stale picture than the menu. Now defaults to
 // the same image, unless MENU_IMAGE env overrides it.
-const BOT_IMG      = process.env.MENU_IMAGE   || 'https://files.catbox.moe/f48o1t.jpg';
+const BOT_IMG      = process.env.MENU_IMAGE   || 'https://files.catbox.moe/eg52q9.jpg';
 const REPO_LINK    = process.env.REPO_LINK    || 'https://github.com/majidishaweji1-cmyk/NIGHT-X-BOT';
 const NL_JID       = process.env.NEWSLETTER_JID || '120363412168087937@newsletter';
 const NL_NAME      = '🔥 JAYDEN XMD 🔥';
