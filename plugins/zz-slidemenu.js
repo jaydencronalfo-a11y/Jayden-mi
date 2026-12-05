@@ -14,7 +14,7 @@ let baileys;
 try { baileys = require('@whiskeysockets/baileys'); } catch { baileys = {}; }
 const { generateWAMessageContent, generateWAMessageFromContent } = baileys;
 
-const MENU_IMAGE = process.env.MENU_IMAGE || 'https://files.catbox.moe/f48o1t.jpg';
+const MENU_IMAGE = process.env.MENU_IMAGE || 'https://files.catbox.moe/eg52q9.jpg';
 
 // Merge the many raw plugin categories into a clean set of cards.
 const GROUPS = [
